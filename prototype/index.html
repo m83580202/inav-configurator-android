@@ -1,107 +1,65 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>INAV 8 Mobile — UI preview</title><style>
-/* Visual prototype for INAV Configurator 8.0.1 DOM.
- * GPL-3.0; standalone stylesheet, not loaded by the original configurator.
- * Colors and navigation appearance only. No interaction or device logic.
- */
-body.inav8-preview {
-  color-scheme: dark;
-  --mobile-bg:#141a20;
-  --mobile-panel:#202932;
-  --mobile-text:#edf3f7;
-  --mobile-muted:#a9bac8;
-  --mobile-line:#394754;
-  --mobile-active:#29493f;
-  --mobile-accent:#80d2b0;
-  background:var(--mobile-bg);
-  color:var(--mobile-text);
-  font-family:system-ui,sans-serif;
-}
-body.inav8-preview.light {
-  color-scheme:light;
-  --mobile-bg:#f4f7f9;
-  --mobile-panel:#fff;
-  --mobile-text:#17252e;
-  --mobile-muted:#4a606f;
-  --mobile-line:#c9d4db;
-  --mobile-active:#dcefe5;
-  --mobile-accent:#146c50;
-}
-.inav8-preview #main-wrapper,
-.inav8-preview #content,
-.inav8-preview .tab_container {
-  background:var(--mobile-bg);
-  color:var(--mobile-text);
-}
-.inav8-preview #tabs {
-  background:var(--mobile-bg);
-  border-color:var(--mobile-line);
-}
-.inav8-preview #tabs li a {
-  color:var(--mobile-text);
-  background-color:var(--mobile-panel);
-  border:1px solid var(--mobile-line);
-  border-radius:8px;
-  min-height:44px;
-}
-.inav8-preview #tabs li.active a {
-  background-color:var(--mobile-active);
-  border-color:var(--mobile-accent);
-  color:var(--mobile-text);
-}
-.inav8-preview #tabs li a:focus-visible,
-.inav8-preview button:focus-visible {
-  outline:2px solid var(--mobile-accent);
-  outline-offset:2px;
-}
-.inav8-preview #log,
-.inav8-preview #status-bar {
-  background:var(--mobile-panel);
-  color:var(--mobile-muted);
-  border-color:var(--mobile-line);
-}
-.inav8-preview .preview-card {
-  background:var(--mobile-panel);
-  border:1px solid var(--mobile-line);
-  border-radius:12px;
-  padding:12px;
-}
-
-*{box-sizing:border-box}
-body{margin:0;font:15px/1.45 system-ui,sans-serif}
-#main-wrapper{min-height:100dvh;display:flex;flex-direction:column}
-header{position:sticky;top:0;z-index:2;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--mobile-panel);border-bottom:1px solid var(--mobile-line);padding:10px 14px}
-#logo{display:flex;align-items:center;gap:10px}.mark{background:var(--mobile-active);border:1px solid var(--mobile-accent);color:var(--mobile-accent);font-weight:800;padding:6px 9px;border-radius:8px}.brand{font-weight:750;font-size:19px;line-height:1.2}.small{color:var(--mobile-muted);font-size:12px}.status{border:1px solid var(--mobile-line);padding:6px 10px;border-radius:20px;font-size:12px}
-.workspace{display:grid;grid-template-columns:176px minmax(0,1fr);flex:1}
-#tabs{padding:10px;border-right:1px solid var(--mobile-line);position:sticky;top:68px;align-self:start}
-#tabs ul{list-style:none;padding:0;margin:0;display:grid;gap:7px}
-#tabs li a{display:flex;align-items:center;gap:8px;text-decoration:none;padding:8px 10px}
-#content{padding:14px;min-width:0;overflow-wrap:anywhere}
-h1{font-size:24px;margin:0 0 8px}h2{font-size:16px;margin:0 0 6px}p{margin:0 0 12px}.muted{color:var(--mobile-muted)}
-.notice{border-left:3px solid var(--mobile-accent);background:var(--mobile-panel);padding:9px 12px;margin-bottom:12px;font-size:13px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:10px;margin:12px 0}
-.value{font-size:18px;font-weight:650;margin-top:5px}
-button{color:var(--mobile-text);background:var(--mobile-panel);border:1px solid var(--mobile-line);border-radius:8px;min-height:44px;font:inherit;padding:8px 12px}
-#status-bar{border-top:1px solid var(--mobile-line);padding:9px 14px;font-size:12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>INAV Mobile — Preview 0.6</title>
+<style>
+:root{color-scheme:dark;--bg:#141a20;--panel:#202932;--text:#edf3f7;--muted:#a9bac8;--line:#394754;--active:#29493f;--accent:#80d2b0;--font:15px}
+body.light{color-scheme:light;--bg:#f4f7f9;--panel:#fff;--text:#17252e;--muted:#4a606f;--line:#c9d4db;--active:#dcefe5;--accent:#146c50}
+body.large{--font:18px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:var(--font)/1.45 system-ui,sans-serif}
+#main-wrapper{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 14px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+#logo{display:flex;align-items:center;gap:9px}.mark{font-size:20px;font-weight:800;background:var(--active);color:var(--accent);border:1px solid var(--accent);border-radius:8px;padding:4px 10px}.brand{font-size:1.2em;font-weight:750}.muted,small{color:var(--muted)}small{font-size:.8em}.status{border:1px solid var(--line);border-radius:20px;padding:5px 9px;color:var(--muted);font-size:.78em}
+.workspace{display:grid;grid-template-columns:160px minmax(0,1fr);flex:1}
+#tabs{padding:9px;border-right:1px solid var(--line);align-self:start;position:sticky;top:65px}#tabs ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+button,#tabs a{min-height:44px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;font:inherit;cursor:pointer}
+#tabs a{display:flex;align-items:center;gap:9px;text-decoration:none;padding:7px 10px}#tabs a[aria-current]{background:var(--active);border-color:var(--accent)}.navicon{width:1.3em;text-align:center;color:var(--accent)}
+button{padding:8px 12px}button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}button[aria-pressed=true]{background:var(--active);border-color:var(--accent)}
+#content{min-width:0;padding:14px;overflow-wrap:anywhere}
+h1{font-size:1.55em;line-height:1.2;margin:0 0 7px}h2{font-size:1.05em;margin:0 0 8px}p{margin:0 0 10px}
+.notice{background:var(--panel);border-left:3px solid var(--accent);padding:8px 10px;margin-bottom:12px;font-size:.85em}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin:10px 0}
+.card{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}.value{font-weight:650;font-size:1.1em;margin-top:3px}
+.settings{display:grid;gap:10px}.choices,.quick{display:flex;flex-wrap:wrap;gap:7px}.quick button{flex:1;min-width:100px}
+#status-bar{border-top:1px solid var(--line);padding:8px 14px;color:var(--muted);font-size:.8em;display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px}
 [hidden]{display:none!important}
-@media(max-width:680px) and (orientation:portrait){.workspace{display:block}#tabs{position:static;border-right:0;border-bottom:1px solid var(--mobile-line);padding:8px}#tabs ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#tabs li a{justify-content:center;text-align:center;padding:6px 3px;font-size:13px}#content{padding:12px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(orientation:landscape) and (max-height:500px){.workspace{grid-template-columns:144px minmax(0,1fr)}header{padding:6px 12px}#tabs{top:52px;padding:8px}#content{padding:10px 14px}.cards{margin:8px 0}}
+@media(max-width:680px) and (orientation:portrait){.workspace{display:block}#tabs{position:static;border-right:0;border-bottom:1px solid var(--line);padding:7px}#tabs ul{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}#tabs a{flex-direction:column;justify-content:center;gap:2px;font-size:.75em;padding:4px 2px;text-align:center}.navicon{font-size:1.3em}#content{padding:10px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(orientation:landscape) and (max-height:500px){.workspace{grid-template-columns:132px minmax(0,1fr)}header{padding:5px 10px}#tabs{top:50px;padding:6px}#tabs a{padding:5px 7px}#content{padding:8px 12px}.card{padding:9px}}
 </style></head>
-<body class="inav8-preview"><div id="main-wrapper">
-<header><div id="logo"><span class="mark" aria-hidden="true">8</span><div><div class="brand">INAV Mobile</div><div class="small">8.0.1 · UI Preview 0.5</div></div></div><span class="status">● Демо · не подключено</span></header>
-<div class="workspace"><div class="tab_container"><nav id="tabs" aria-label="Разделы"><ul><li class="active"><a href="#overview" aria-current="page">Обзор</a></li><li><a href="#appearance">Оформление</a></li><li><a href="#usb">USB</a></li><li><a href="#help">Справка</a></li></ul></nav></div>
-<main id="content"><div class="notice">Макет интерфейса для INAV 8.0.1. Без подключения оборудования и передачи команд.</div>
-<section id="overview"><h1>Обзор</h1><p class="muted">Предварительный вид рабочей области.</p><div class="cards"><article class="preview-card"><div class="small">Целевая версия</div><div class="value">INAV 8.x</div></article><article class="preview-card"><div class="small">Состояние</div><div class="value">Не подключено</div></article><article class="preview-card"><div class="small">Интерфейс</div><div class="value">Русский</div></article><article class="preview-card"><div class="small">Режим</div><div class="value">Демо</div></article></div><article class="preview-card"><h2>Рабочее пространство</h2><p class="muted">Проверка оформления на базе идентификаторов оригинального интерфейса INAV 8.</p></article></section>
-<section id="appearance" hidden><h1>Оформление</h1><article class="preview-card"><h2>Цветовая тема</h2><button id="theme" type="button" aria-pressed="false">Светлая тема</button></article></section>
-<section id="usb" hidden><h1>Диагностика USB</h1><p class="muted">Для обновления системных сведений нажми кнопку «USB: обновить диагностику» в верхней части приложения.</p><div class="cards"><article class="preview-card"><div class="small">USB Host</div><div class="value" id="usb-host">Не проверено</div></article><article class="preview-card"><div class="small">Обнаружено устройств</div><div class="value" id="usb-count">—</div></article></div><article class="preview-card"><h2>Состояние проверки</h2><p id="usb-updated" role="status" class="muted">Данные ещё не получены.</p><p class="muted">Отображаются только сведения Android. Устройства не открываются, разрешения на доступ не запрашиваются, обмен данными отсутствует.</p></article></section>
-<section id="help" hidden><h1>Справка</h1><article class="preview-card"><h2>INAV 8.0.1 · UI Preview 0.5</h2><p>Автономный демонстрационный экран. Оригинальный конфигуратор и функции настройки не включены.</p></article></section></main></div>
-<footer id="status-bar"><span>INAV Mobile · неофициальный макет</span><span>GPL-3.0 · 0.5</span></footer></div>
+<body><div id="main-wrapper">
+<header><div id="logo"><span class="mark" aria-hidden="true">8</span><div><div class="brand">INAV Mobile</div><small>8.0.1 · UI Preview 0.6</small></div></div><span class="status" data-i18n="demo"></span></header>
+<div class="workspace"><nav id="tabs" aria-label="Navigation"><ul>
+<li><a href="#overview"><span class="navicon" aria-hidden="true">▦</span><span data-i18n="overview"></span></a></li>
+<li><a href="#appearance"><span class="navicon" aria-hidden="true">⚙</span><span data-i18n="appearance"></span></a></li>
+<li><a href="#usb"><span class="navicon" aria-hidden="true">↯</span><span data-i18n="usb"></span></a></li>
+<li><a href="#help"><span class="navicon" aria-hidden="true">ⓘ</span><span data-i18n="help"></span></a></li>
+</ul></nav>
+<main id="content"><div class="notice" data-i18n="notice"></div>
+<section id="overview"><h1 data-i18n="welcome"></h1><p class="muted" data-i18n="intro"></p><div class="cards">
+<article class="card"><small data-i18n="version"></small><div class="value">INAV 8.x</div></article>
+<article class="card"><small data-i18n="state"></small><div class="value" data-i18n="offline"></div></article>
+<article class="card"><small data-i18n="lang"></small><div class="value" id="current-lang"></div></article>
+<article class="card"><small data-i18n="mode"></small><div class="value" data-i18n="demoMode"></div></article>
+</div><article class="card"><h2 data-i18n="quick"></h2><div class="quick"><button data-go="usb" data-i18n="usbButton"></button><button data-go="appearance" data-i18n="themeButton"></button><button data-go="help" data-i18n="helpButton"></button></div></article></section>
+<section id="appearance" hidden><h1 data-i18n="appearance"></h1><div class="settings">
+<article class="card"><h2 data-i18n="theme"></h2><div class="choices"><button data-theme="dark" data-i18n="dark"></button><button data-theme="light" data-i18n="light"></button></div></article>
+<article class="card"><h2 data-i18n="interface"></h2><div class="choices"><button data-lang="ru" lang="ru">Русский</button><button data-lang="en" lang="en">English</button></div></article>
+<article class="card"><h2 data-i18n="size"></h2><div class="choices"><button data-size="normal" data-i18n="normal"></button><button data-size="large" data-i18n="large"></button></div></article>
+<small data-i18n="preferences"></small></div></section>
+<section id="usb" hidden><h1 data-i18n="usbTitle"></h1><p class="muted" data-i18n="usbHint"></p><div class="cards"><article class="card"><small>USB Host</small><div class="value" id="usb-host"></div></article><article class="card"><small data-i18n="count"></small><div class="value" id="usb-count">—</div></article></div><article class="card"><p id="usb-updated" role="status"></p><small data-i18n="usbNote"></small></article></section>
+<section id="help" hidden><h1 data-i18n="about"></h1><article class="card"><h2>INAV Mobile · UI Preview 0.6</h2><p data-i18n="aboutText"></p><small>GPL-3.0</small></article></section>
+</main></div><footer id="status-bar"><span data-i18n="license"></span><span>0.6</span></footer></div>
 <script>
+const messages={"ru":{"overview":"Обзор","appearance":"Настройки","usb":"USB","help":"Справка","demo":"Демо · не подключено","notice":"Демонстрационный интерфейс. Настройка оборудования недоступна.","welcome":"Рабочее пространство","intro":"Обзор возможностей демонстрационной версии.","version":"Целевая версия","state":"Состояние","offline":"Не подключено","lang":"Язык","mode":"Режим","demoMode":"Демо","theme":"Цветовая тема","light":"Светлая тема","dark":"Тёмная тема","interface":"Язык интерфейса","size":"Размер текста","normal":"Обычный","large":"Крупный","usbTitle":"Диагностика USB","usbHint":"Нажми USB ↻ на верхней панели для обновления.","count":"Обнаружено устройств","unknown":"Не проверено","updated":"Последняя проверка","notUpdated":"Данные ещё не получены.","supported":"Поддерживается","unsupported":"Не заявлен","unavailable":"Недоступно","error":"Ошибка системной проверки","usbNote":"Только системная информация Android. Обмена данными нет.","about":"О приложении","aboutText":"Автономный макет интерфейса для проверки оформления. Оригинальный конфигуратор не включён.","license":"Неофициальный макет · GPL-3.0","preferences":"Настройки сохраняются на устройстве.","quick":"Быстрые переходы","usbButton":"Проверка USB","themeButton":"Оформление","helpButton":"О проекте"},"en":{"overview":"Overview","appearance":"Settings","usb":"USB","help":"Help","demo":"Demo · disconnected","notice":"Interface preview. Hardware configuration is unavailable.","welcome":"Workspace","intro":"Overview of the demonstration features.","version":"Target version","state":"Status","offline":"Disconnected","lang":"Language","mode":"Mode","demoMode":"Demo","theme":"Color theme","light":"Light theme","dark":"Dark theme","interface":"Interface language","size":"Text size","normal":"Default","large":"Large","usbTitle":"USB diagnostics","usbHint":"Tap USB ↻ on the top bar to refresh.","count":"Detected devices","unknown":"Not checked","updated":"Last check","notUpdated":"No results yet.","supported":"Supported","unsupported":"Not declared","unavailable":"Unavailable","error":"System check failed","usbNote":"Android system information only. No data exchange.","about":"About","aboutText":"Standalone UI preview for visual testing. The original configurator is not included.","license":"Unofficial preview · GPL-3.0","preferences":"Preferences are saved on this device.","quick":"Quick links","usbButton":"USB check","themeButton":"Appearance","helpButton":"About"}};
+const store={get(k,d){try{return localStorage.getItem('inav8-preview-'+k)||d}catch(_){return d}},set(k,v){try{localStorage.setItem('inav8-preview-'+k,v)}catch(_){}}};
 const links=[...document.querySelectorAll('#tabs a')];
-const theme=document.getElementById('theme');
-window.renderUsbStatus=function(host,count){document.getElementById('usb-host').textContent=host;document.getElementById('usb-count').textContent=count;document.getElementById('usb-updated').textContent='Последняя проверка: '+new Date().toLocaleTimeString('ru-RU');show('usb');window.scrollTo(0,0);};
-function show(id){if(!links.some(a=>a.hash==='#'+id))id='overview';links.forEach(a=>{const selected=a.hash==='#'+id;document.getElementById(a.hash.slice(1)).hidden=!selected;a.parentElement.classList.toggle('active',selected);if(selected)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});try{localStorage.setItem('inav8-preview-page',id)}catch(_){}}
-function setTheme(light){document.body.classList.toggle('light',light);theme.setAttribute('aria-pressed',String(light));theme.textContent=light?'Тёмная тема':'Светлая тема';try{localStorage.setItem('inav8-preview-theme',light?'light':'dark')}catch(_){}}
-links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();show(a.hash.slice(1));window.scrollTo(0,0)}));theme.addEventListener('click',()=>setTheme(!document.body.classList.contains('light')));
-try{show(localStorage.getItem('inav8-preview-page')||'overview');setTheme(localStorage.getItem('inav8-preview-theme')==='light')}catch(_){show('overview')}
+let lang=store.get('lang','ru')==='en'?'en':'ru',theme=store.get('theme','dark')==='light'?'light':'dark',size=store.get('size','normal')==='large'?'large':'normal',usb=null;
+const t=k=>messages[lang][k]||k;
+function show(id){if(!links.some(a=>a.hash==='#'+id))id='overview';links.forEach(a=>{let yes=a.hash==='#'+id;document.getElementById(a.hash.slice(1)).hidden=!yes;if(yes)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});store.set('page',id);window.scrollTo(0,0)}
+function renderUsb(){document.getElementById('usb-host').textContent=usb?t(usb.host):t('unknown');document.getElementById('usb-count').textContent=usb?(usb.count==='Недоступно'?t('unavailable'):usb.count==='Ошибка системной проверки'?t('error'):usb.count):'—';document.getElementById('usb-updated').textContent=usb?t('updated')+': '+new Date(usb.time).toLocaleTimeString(lang==='ru'?'ru-RU':'en-GB'):t('notUpdated')}
+function render(){document.documentElement.lang=lang;document.body.classList.toggle('light',theme==='light');document.body.classList.toggle('large',size==='large');document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=t(e.dataset.i18n));document.getElementById('current-lang').textContent=lang==='ru'?'Русский':'English';['lang','theme','size'].forEach(k=>document.querySelectorAll('[data-'+k+']').forEach(e=>e.setAttribute('aria-pressed',String(e.dataset[k]===({lang,theme,size})[k]))));renderUsb()}
+window.renderUsbStatus=function(host,count){usb={host:host==='Поддерживается'?'supported':host==='Не заявлен'?'unsupported':'unknown',count:String(count),time:Date.now()};renderUsb();show('usb')};
+links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();show(a.hash.slice(1))}));document.querySelectorAll('[data-go]').forEach(e=>e.addEventListener('click',()=>show(e.dataset.go)));
+document.querySelectorAll('[data-lang]').forEach(e=>e.addEventListener('click',()=>{lang=e.dataset.lang;store.set('lang',lang);render()}));
+document.querySelectorAll('[data-theme]').forEach(e=>e.addEventListener('click',()=>{theme=e.dataset.theme;store.set('theme',theme);render()}));
+document.querySelectorAll('[data-size]').forEach(e=>e.addEventListener('click',()=>{size=e.dataset.size;store.set('size',size);render()}));
+render();show(store.get('page','overview'));
 </script></body></html>

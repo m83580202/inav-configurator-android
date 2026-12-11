@@ -27,7 +27,8 @@ public final class MainActivity extends Activity {
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(Color.rgb(20, 26, 32));
         Button diagnostics = new Button(this);
-        diagnostics.setText("USB: обновить диагностику");
+        diagnostics.setText("USB ↻");
+        diagnostics.setContentDescription("Обновить USB / Refresh USB");
         diagnostics.setAllCaps(false);
         diagnostics.setTextColor(Color.rgb(237, 243, 247));
         diagnostics.setBackgroundTintList(android.content.res.ColorStateList.valueOf(Color.rgb(41, 73, 63)));
