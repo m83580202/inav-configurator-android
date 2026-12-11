@@ -10,6 +10,7 @@ import android.widget.Button;
 import android.widget.LinearLayout;
 import android.graphics.Color;
 import android.webkit.WebView;
+import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 
 public final class MainActivity extends Activity {
@@ -17,6 +18,7 @@ public final class MainActivity extends Activity {
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         web = new WebView(this);
+        web.setWebChromeClient(new WebChromeClient());
         WebSettings settings = web.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);

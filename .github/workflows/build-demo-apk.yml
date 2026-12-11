@@ -3,6 +3,9 @@ on:
   push:
     branches:
       - prototype/inav8-ui
+    paths:
+      - 'prototype/**'
+      - '.github/workflows/build-demo-apk.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,6 +18,11 @@ jobs:
         with:
           submodules: false
           persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check offline UI
+        run: node --test prototype/tests/ui.test.mjs
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -32,6 +40,6 @@ jobs:
       - name: Upload demo
         uses: actions/upload-artifact@v4
         with:
-          name: INAV8-Mobile-UI-Preview-v0.7
+          name: INAV8-Mobile-UI-Preview-v0.8
           path: prototype/android-demo/build/outputs/apk/debug/*.apk
           if-no-files-found: error
