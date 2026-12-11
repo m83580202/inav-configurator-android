@@ -9,8 +9,8 @@ android {
         applicationId 'org.inav.mobile.uidemo'
         minSdk 24
         targetSdk 34
-        versionCode 4
-        versionName '0.4'
+        versionCode 5
+        versionName '0.5'
     }
     sourceSets {
         main.assets.srcDir(layout.buildDirectory.dir('generated/demoAssets'))

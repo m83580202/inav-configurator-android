@@ -2,7 +2,7 @@ package org.inav.mobile.uidemo;
 
 import android.app.Activity;
 import android.os.Bundle;
-import android.app.AlertDialog;
+import org.json.JSONObject;
 import android.content.Context;
 import android.content.pm.PackageManager;
 import android.hardware.usb.UsbManager;
@@ -27,7 +27,7 @@ public final class MainActivity extends Activity {
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(Color.rgb(20, 26, 32));
         Button diagnostics = new Button(this);
-        diagnostics.setText("USB: проверка Android");
+        diagnostics.setText("USB: обновить диагностику");
         diagnostics.setAllCaps(false);
         diagnostics.setTextColor(Color.rgb(237, 243, 247));
         diagnostics.setBackgroundTintList(android.content.res.ColorStateList.valueOf(Color.rgb(41, 73, 63)));
@@ -48,13 +48,10 @@ public final class MainActivity extends Activity {
                 count = "Ошибка системной проверки";
             }
         }
-        new AlertDialog.Builder(this)
-            .setTitle("Диагностика USB Android")
-            .setMessage("USB Host: " + (host ? "поддерживается" : "не заявлен") +
-                "\nОбнаружено USB-устройств: " + count +
-                "\n\nТолько сведения Android. Устройства не открываются, разрешения на доступ не запрашиваются, обмен данными отсутствует.")
-            .setPositiveButton("Закрыть", null)
-            .show();
+        String hostStatus = host ? "Поддерживается" : "Не заявлен";
+        String js = "window.renderUsbStatus && window.renderUsbStatus(" +
+            JSONObject.quote(hostStatus) + "," + JSONObject.quote(count) + ");";
+        web.evaluateJavascript(js, null);
     }
     @Override protected void onDestroy() {
         if (web != null) {
