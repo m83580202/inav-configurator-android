@@ -2,7 +2,7 @@ name: Build offline demo APK
 on:
   push:
     branches:
-      - prototype/mobile-ui
+      - prototype/inav8-ui
   workflow_dispatch:
 permissions:
   contents: read
@@ -32,6 +32,6 @@ jobs:
       - name: Upload demo
         uses: actions/upload-artifact@v4
         with:
-          name: INAV-Mobile-Demo-v0.2
+          name: INAV8-Mobile-UI-Preview-v0.3
           path: prototype/android-demo/build/outputs/apk/debug/*.apk
           if-no-files-found: error
