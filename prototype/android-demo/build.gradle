@@ -1,0 +1,23 @@
+plugins {
+    id 'com.android.application' version '8.13.0'
+}
+
+android {
+    namespace 'org.inav.mobile.uidemo'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'org.inav.mobile.uidemo'
+        minSdk 24
+        targetSdk 34
+        versionCode 2
+        versionName '0.2'
+    }
+    sourceSets {
+        main.assets.srcDir(layout.buildDirectory.dir('generated/demoAssets'))
+    }
+}
+tasks.register('copyDemoAssets', Sync) {
+    from('../index.html')
+    into(layout.buildDirectory.dir('generated/demoAssets'))
+}
+tasks.named('preBuild').configure { dependsOn('copyDemoAssets') }
