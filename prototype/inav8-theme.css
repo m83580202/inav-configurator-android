@@ -1,0 +1,66 @@
+/* Visual prototype for INAV Configurator 8.0.1 DOM.
+ * GPL-3.0; standalone stylesheet, not loaded by the original configurator.
+ * Colors and navigation appearance only. No interaction or device logic.
+ */
+body.inav8-preview {
+  color-scheme: dark;
+  --mobile-bg:#141a20;
+  --mobile-panel:#202932;
+  --mobile-text:#edf3f7;
+  --mobile-muted:#a9bac8;
+  --mobile-line:#394754;
+  --mobile-active:#29493f;
+  --mobile-accent:#80d2b0;
+  background:var(--mobile-bg);
+  color:var(--mobile-text);
+  font-family:system-ui,sans-serif;
+}
+body.inav8-preview.light {
+  color-scheme:light;
+  --mobile-bg:#f4f7f9;
+  --mobile-panel:#fff;
+  --mobile-text:#17252e;
+  --mobile-muted:#4a606f;
+  --mobile-line:#c9d4db;
+  --mobile-active:#dcefe5;
+  --mobile-accent:#146c50;
+}
+.inav8-preview #main-wrapper,
+.inav8-preview #content,
+.inav8-preview .tab_container {
+  background:var(--mobile-bg);
+  color:var(--mobile-text);
+}
+.inav8-preview #tabs {
+  background:var(--mobile-bg);
+  border-color:var(--mobile-line);
+}
+.inav8-preview #tabs li a {
+  color:var(--mobile-text);
+  background-color:var(--mobile-panel);
+  border:1px solid var(--mobile-line);
+  border-radius:8px;
+  min-height:44px;
+}
+.inav8-preview #tabs li.active a {
+  background-color:var(--mobile-active);
+  border-color:var(--mobile-accent);
+  color:var(--mobile-text);
+}
+.inav8-preview #tabs li a:focus-visible,
+.inav8-preview button:focus-visible {
+  outline:2px solid var(--mobile-accent);
+  outline-offset:2px;
+}
+.inav8-preview #log,
+.inav8-preview #status-bar {
+  background:var(--mobile-panel);
+  color:var(--mobile-muted);
+  border-color:var(--mobile-line);
+}
+.inav8-preview .preview-card {
+  background:var(--mobile-panel);
+  border:1px solid var(--mobile-line);
+  border-radius:12px;
+  padding:12px;
+}
